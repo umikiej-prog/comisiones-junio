@@ -222,6 +222,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     </div>
   </div>
 
+  
   <!-- ══ CALCULADORA ══ -->
   <div id="page-calc">
     <div class="card controls">
@@ -426,8 +427,8 @@ const MODEL = {
       OUT_R: {noAlcanza:15000, com:[35000,45000,55000,65000], umbFP:[2,4,6,8],   umbV:null},
     },
     Chile: {
-      OUT:  {noAlcanza:6000,  com:[35000,35000,50000,60000], umbV:null, umbFP:[11,13,15,17]},
-      OUT2: {noAlcanza:6000,  com:[35000,35000,50000,60000], umbV:null, umbFP:[6,8,10,13]},
+      OUT:  {noAlcanza:6000,  com:[25000,35000,50000,60000], umbV:null, umbFP:[11,13,15,17]},
+      OUT2: {noAlcanza:6000,  com:[25000,35000,50000,60000], umbV:null, umbFP:[6,8,10,13]},
     },
   },
 };
@@ -509,7 +510,7 @@ function concursoPremio(name){ return CONCURSO.premios[name] || 0; }
 // AR Outbound FP — Junio 2026 (fuente: HubSpot, ya que TL no revisa AR Out)
 const AR_OUT_FP = {
   'Cami Roldán': 3, 'Ezequiel Altwergier': 6, 'Guido Whelan': 6,
-  'Tomás Fistzen': 4, 'Tono Romano': 7, 'Brian Leguizamón': 1,
+  'Tomás Fistzen': 4, 'Tono Romano': 8, 'Brian Leguizamón': 1,
 };
 
 // MX Inbound FP — Junio 2026 (HubSpot, driver FP desde abril)
@@ -522,7 +523,7 @@ const FP_OVERRIDE = {
   'Ismhael Arrieche':17,'Brenda Vedoy':17,'Florencia Nodar':20,'Maira Aguilar':26,'Ezequiel Maidana':6,'Sofía Dallochio':6,'Tatiana Amaya':12,
   'Kelly Ruiz':25,'Cristián Vargas Valenzuela':21,'Luz Delgado':17,'Morely Hernandez':15,
   'Diana Maturana':17,'Luz Maiuri':14,'Yicelis García':13,'Johanna Ochoa':11,'Maria Pirona':4,'Valentina Cabrera':3,
-  'Tono Romano':7,'Guido Whelan':6,'Ezequiel Altwergier':6,'Tomás Fistzen':4,'Cami Roldán':3,'Brian Leguizamón':1,
+  'Tono Romano':8,'Guido Whelan':6,'Ezequiel Altwergier':6,'Tomás Fistzen':4,'Cami Roldán':3,'Brian Leguizamón':1,
   'Astrid Morales':33,'Daniela Cruz':30,'Kevin Melgarejo':0,
 };
 
@@ -543,18 +544,18 @@ const BR_WEEKS = [
 const BR_WEEK_UMB = [8,9,10]; // Abril: umbV=[30,34,38] → /4 redondeado
 
 // Tienda Online — Abril 2026 (fuente: hoja Ventas TO, tyc_aceptado_24hs)
-const TO_COUNTS = {};  // Junio: TO pendiente (Metabase card 2875)
-const CL_TO_COUNTS = {};  // Junio: TO pendiente
+const TO_COUNTS = {'Ezequiel Altwergier':1,'Tomás Fistzen':1,'Guido Whelan':3,'Tono Romano':1};  // Junio: TO Outbound AR (revisión Pau, TL)
+const CL_TO_COUNTS = {'Luz Delgado':1,'Cristián Vargas Valenzuela':1,'Johanna Ochoa':2,'Luz Maiuri':2,'Yicelis García':1,'Diana Maturana':1};  // Junio: TO CL (Propietario Original)
 const CL_IN_TO  = 15000;  // CLP por cuenta TO — CL Inbound
 const CL_OUT_TO = 25000;  // CLP por cuenta TO — CL Outbound
 // ── Conteos SaaS oficiales (rankings HubSpot junio 2026) — fuente de verdad para liquidar ──
 const SAAS_OVERRIDE = {
-  'Ismhael Arrieche':83,'Brenda Vedoy':84,'Ezequiel Maidana':81,'Maira Aguilar':74,'Florencia Nodar':75,'Sofía Dallochio':50,'Tatiana Amaya':53,
-  'Tono Romano':12,'Guido Whelan':14,'Cami Roldán':16,'Ezequiel Altwergier':10,'Tomás Fistzen':12,'Brian Leguizamón':2,
-  'Kelly Ruiz':95,'Morely Hernandez':51,'Luz Delgado':70,'Cristián Vargas Valenzuela':84,
+  'Ismhael Arrieche':77,'Brenda Vedoy':84,'Ezequiel Maidana':81,'Maira Aguilar':74,'Florencia Nodar':75,'Sofía Dallochio':50,'Tatiana Amaya':53,
+  'Tono Romano':13,'Guido Whelan':14,'Cami Roldán':16,'Ezequiel Altwergier':10,'Tomás Fistzen':12,'Brian Leguizamón':2,
+  'Kelly Ruiz':89,'Morely Hernandez':51,'Luz Delgado':68,'Cristián Vargas Valenzuela':80,
   'Johanna Ochoa':16,'Luz Maiuri':18,'Yicelis García':12,'Maria Pirona':6,'Diana Maturana':15,'Valentina Cabrera':4,
   'Kevin Melgarejo':13,'Daniela Cruz':100,'Astrid Morales':107,
-  'Diana Vargas':86,'Ximena Hernandez':75,'Angie Montaño':67,
+  'Diana Vargas':82,'Ximena Hernandez':73,'Angie Montaño':65,
 };
 // ── UTILS ─────────────────────────────────────────────────────────────────────
 function norm(s){return String(s??'').trim().replace(/\s+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
@@ -927,7 +928,7 @@ function buildTable(rows, key){
 
   } else if(key==='AR_OUT'){
     const incCell=(inc,nn,u,obj)=>inc?`<td class="r ok">${fmt(inc)}<div style="font-size:10px;color:#6b7280;font-weight:400">${nn} × ${fmt(u)} · ${obj>0?'Obj '+obj:'No alc'}</div></td>`:`<td class="r">—</td>`;
-    thead=`${th('Ejecutivo')}${th('FP Nuevas',1)}${th('Obj. FP')}${th('MPCs',1)}${th('Total ventas',1)}${th('Act. MX',1)}${th('Inc. MX',1)}${th('Act. Resid.',1)}${th('Inc. Resid.',1)}${th('Total a liquidar',1)}`;
+    thead=`${th('Ejecutivo')}${th('FP Nuevas',1)}${th('Obj. FP')}${th('MPCs',1)}${th('Total ventas',1)}${th('TO cuentas',1)}${th('Com. TO',1)}${th('Total a liquidar',1)}`;
     tbody=rows.map(r=>{
       const pd=PREV_DIFF[r.name];
       const pdTotal=pd?pd.reduce((s,d)=>s+d.amount,0):0;
@@ -939,10 +940,8 @@ function buildTable(rows, key){
       <td>${goalPill(r.objetivo)}</td>
       <td class="r"><span class="clickable" onclick="openDrill('${r.name}','mpc')">${fmt(r.saas)}</span></td>
       <td class="r ok">${fmt(r.comSaaS)}</td>
-      <td class="r"><strong>${r.mxFpCount!=null?r.mxFpCount:'—'}</strong></td>
-      ${incCell(r.mxFpInc,r.mxFpCount,r.mxFpUnit,r.mxFpObj)}
-      <td class="r"><strong>${r.residCount!=null?r.residCount:'—'}</strong></td>
-      ${incCell(r.residInc,r.residCount,r.residUnit,r.residObj)}
+      <td class="r">${r.to>0?`<strong>${r.to}</strong>`:'—'}</td>
+      <td class="r ok">${r.comTO>0?fmt(r.comTO):'—'}</td>
       <td class="r" style="font-weight:700;color:#1e40af">${fmt(totalLiq)}${premio>0?`<div style="font-size:10px;color:#b45309;font-weight:700">🏆 incl. ${fmt(premio)}</div>`:''}</td>
     </tr>`;}).join('');
 
@@ -1284,25 +1283,7 @@ function buildCarta(r){
     sections+='<div class="carta-section"><div class="carta-section-title">Medio de pago</div>'+extRows+'</div>';
   }
 
-  // Fudo Pagos — Lanzamiento MX (AR Outbound)
-  if(r.flow==='Outbound'&&r.pais==='Argentina'&&r.mxFpCount!=null){
-    let mxRows='';
-    mxRows+=row('Activaciones MX FP',null,r.mxFpCount);
-    mxRows+=row('Objetivo',null,(r.mxFpObj>0?'Obj '+r.mxFpObj:'No alcanza'));
-    mxRows+=row('Comisión unitaria',null,fmt(r.mxFpUnit));
-    mxRows+=row('Incentivo',r.mxFpCount+' × '+fmt(r.mxFpUnit),fmt(r.mxFpInc),true);
-    sections+='<div class="carta-section"><div class="carta-section-title">Fudo Pagos — Lanzamiento MX</div>'+mxRows+'</div>';
-  }
-
-  // Fudo Pagos — Residuales (AR Outbound)
-  if(r.flow==='Outbound'&&r.pais==='Argentina'&&r.residCount!=null){
-    let rRows='';
-    rRows+=row('Activaciones residuales',null,r.residCount);
-    rRows+=row('Objetivo',null,(r.residObj>0?'Obj '+r.residObj:'No alcanza'));
-    rRows+=row('Comisión unitaria',null,fmt(r.residUnit));
-    rRows+=row('Incentivo',r.residCount+' × '+fmt(r.residUnit),fmt(r.residInc),true);
-    sections+='<div class="carta-section"><div class="carta-section-title">Fudo Pagos — Residuales</div>'+rRows+'</div>';
-  }
+  // (Secciones Fudo Pagos — Lanzamiento MX y Residuales removidas: no aplican en junio 2026)
 
   // Diferencias anteriores
   const prevDiffItems=PREV_DIFF[r.name];
@@ -1386,13 +1367,24 @@ function buildCarta(r){
     +'<div class="ct-val" style="color:#1d4ed8">'+fmt(totalLiquidar)+'</div>'
     +'</div>';
 
+  let usdSection='';
+  if(r.name==='Tomás Fistzen'){
+    const MEP_30_06=1521.37;
+    const usdVal=totalLiquidar/MEP_30_06;
+    usdSection='<div class="carta-section" style="background:#ecfdf5;border-radius:10px;margin-top:4px;padding:10px 12px">'
+      +'<div class="carta-section-title" style="color:#047857">Conversión a USD</div>'
+      +row('Dólar MEP (30/06)',null,'1.521,37')
+      +row('Total en USD','Total a liquidar ÷ MEP','USD '+usdVal.toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2}),true)
+      +'</div>';
+  }
+
   return '<div class="carta">'
     +'<div class="carta-header">'
     +'<div class="carta-nombre">'+r.name+'</div>'
     +'<div class="carta-meta">'+r.pais+' · '+r.flow+' · '+MES+'</div>'
     +'</div>'
     +sections+concursoSection+m0Section+prevDiffSection
-    +totalSection
+    +totalSection+usdSection
     +'</div>';
 }
 
