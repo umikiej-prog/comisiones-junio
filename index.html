@@ -298,10 +298,10 @@ const M2_DATA = {
   // Angie Montaño: sin cohorte abril.
   // CL OUTBOUND (activación M1 FP cohorte mayo — dashboard outbound, ver activadas)
   'Diana Maturana':   {prevCom:54000,  pp:0.25, nivel:'Obj5', pct:100.0, tipo:'M1_ACT', marchFP:7,  m1Act:7,  m1Total:7,  src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
-  'Luz Maiuri':       {prevCom:650000, pp:0.20, nivel:'Obj4', pct:92.9,  tipo:'M1_ACT', marchFP:14, m1Act:13, m1Total:14, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
+  'Luz Maiuri':       {prevCom:650000, pp:0.20, nivel:'Obj4', pct:92.3,  tipo:'M1_ACT', marchFP:13, m1Act:12, m1Total:13, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
   'Maria Pirona':     {prevCom:350000, pp:0.20, nivel:'Obj4', pct:90.0,  tipo:'M1_ACT', marchFP:10, m1Act:9,  m1Total:10, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
   'Johanna Ochoa':    {prevCom:665000, pp:0.25, nivel:'Obj5', pct:100.0, tipo:'M1_ACT', marchFP:11, m1Act:11, m1Total:11, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
-  'Yicelis García':   {prevCom:455000, pp:0,    nivel:'No alcanza', pct:50.0, tipo:'M1_ACT', marchFP:6, m1Act:3, m1Total:6, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
+  'Yicelis García':   {prevCom:455000, pp:0,    nivel:'No alcanza', pct:33.3, tipo:'M1_ACT', marchFP:9, m1Act:3, m1Total:9, src:'https://dashboard-outbound-fudo.vercel.app/cuentas'},
   'Valentina Cabrera':{prevCom:12000, pp:0,    nivel:'No alcanza', pct:0,    tipo:'M1_ACT', marchFP:0, m1Act:0, m1Total:0},
 };
 
@@ -1334,13 +1334,13 @@ function buildCarta(r){
   if(m1data && m1data.tipo==='M1_ACT'){
     // CL Inbound — Activación M1
     let bRows = '';
-    bRows += row('FP terminales vendidas (abril)', null, m1data.marchFP);
+    bRows += row('FP terminales vendidas (M-1)', null, m1data.marchFP);
     bRows += row('Activaciones M1', m1data.m1Act+'/'+m1data.m1Total+' terminales', m1data.m1Act+'/'+m1data.m1Total);
     bRows += row('% Activación', null, m1data.pct.toFixed(1)+'% → '+m1data.nivel+' (+'+Math.round(m1data.pp*100)+'pp)');
-    bRows += row('Base (comisión abril, sin TO)', null, fmt(m1data.prevCom));
+    bRows += row('Base (comisión M-1, sin TO)', null, fmt(m1data.prevCom));
     bRows += row('Bonus M1 ('+Math.round(m1data.pp*100)+'% de base)', null, fmt(bonus), true);
     m2BonusSection = '<div class="carta-section" style="background:#f0f9ff;border-radius:10px;margin-top:4px;padding:10px 12px">'
-      +'<div class="carta-section-title" style="color:#1e40af">Bonus M1 — Activación Abril 2026</div>'
+      +'<div class="carta-section-title" style="color:#1e40af">Bonus M1 — Activación M-1</div>'
       +bRows+'</div>';
   } else if(m1data && m1data.tipo==='RET_M2'){
     // CO / MX Inbound — Retención M2 SaaS
